@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffdd00, #ff9f1c);
+  font-family: 'Fredoka One', cursive;
+}
+
+/* FLOATING CALCULATOR */
+.calculator {
+  position: relative;
+  width: 360px;
+  padding: 20px;
+  background: #fff3cd;
+  border-radius: 25px;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+  animation: floaty 5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+@keyframes floaty {
+  0%   { transform: translateY(0) rotate(0); }
+  50%  { transform: translateY(-12px) rotate(1deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+h1 {
+  text-align: center;
+  color: #d35400;
+  margin-bottom: 15px;
+}
+
+/* DISPLAY */
+#display {
+  background: #2d3436;
+  color: #ffeaa7;
+  font-size: 2.4rem;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: right;
+  margin-bottom: 15px;
+  overflow-x: auto;
+}
+
+/* BUTTONS */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  font-size: 1.2rem;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: #fdcb6e;
+  box-shadow: 0 5px #e17055;
+  transition: all 0.12s ease;
+}
+
+button:hover {
+  background: #ffeaa7;
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px #e17055;
+}
+
+.op {
+  background: #ff7675;
+}
+
+.equal {
+  background: #55efc4;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.fun {
+  background: #74b9ff;
+}
+
+/* 🍁 MAPLE SYRUP */
+.syrup {
+  position: absolute;
+  top: -8px;
+  left: 10%;
+  width: 80%;
+  pointer-events: none;
+}
+
+.syrup span {
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(#d35400, #a84300);
+  border-radius: 50%;
+  animation: drip 3.5s infinite ease-in;
+  opacity: 0.9;
+  filter: blur(0.3px);
+  box-shadow: 0 0 10px rgba(160, 70, 0, 0.6);
+}
+
+.syrup span:nth-child(1) { left: 15%; animation-delay: 0s; }
+.syrup span:nth-child(2) { left: 35%; animation-delay: 1s; }
+.syrup span:nth-child(3) { left: 60%; animation-delay: 2s; }
+.syrup span:nth-child(4) { left: 80%; animation-delay: 2.7s; }
+
+@keyframes drip {
+  0% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(60px) scaleY(2);
+  }
+  100% {
+    transform: translateY(160px) scaleY(0.7);
+    opacity: 0;
+  }
+}
